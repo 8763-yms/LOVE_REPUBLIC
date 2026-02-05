@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LOVE REPUBLIC</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Helvetica Neue', sans-serif; 
+    }
+
+    #elem2 {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 20px 40px;
+    }
+
+    #elem4 ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #elem4 ul li a {
+      text-decoration: none;
+      color: rgb(255, 255, 255);
+      font-size: 16px;
+      font-family: inherit; 
+    }
+
+    .logo-link {
+      font-weight: bold;
+      font-size: 20px;
+      text-decoration: none;
+      color: rgb(255, 255, 255);
+      font-family: inherit;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 40px;
+      font-family: inherit;
+    }
+
+    .inspiration-words {
+      display: flex;
+      gap: 10px;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+
+<header id="elem1">
+  <div id="elem2">
+    <a id="elem3">LOVE REPUBLIC</a>
+    <nav id="elem4">
+      <ul id="elem5">
+        <li><a id="elem6">New</a></li>
+        <li><a id="elem7">About the brand</a></li>
+        <li><a id="elem8">Collections</a></li>
+        <li><a id="elem9">Contacts</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="elem10">
+    <img id="elem11">
+    <div id="elem12">
+      <div id="elem13">
+        <span id="elem14">INSPIRATION</span>
+        <span id="elem15">STYLE</span>
+        <span id="elem16">AESTHETIC</span>
+      </div>
+      <h1 id="elem17">LOVE REPUBLIC</h1>
+      <p id="elem18">MAGIC'S WHERE FASHION MEETS TECHNOLOGY</p>
+    </div>
+  </section>
+
+  <section id="elem19" class="video-promo" style="position: relative; overflow: hidden;">
+  <video id="elem20" class="video-background" autoplay muted loop playsinline style="width: 100%; height: auto; display: block; object-fit: cover;">
+    <source id="elem21" src="img/teaser.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div id="elem22" class="promo-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1;">
+    <a id="elem23" class="shop-button" href="https://youtu.be/x7tg5zr6wao?si=wd2IbnhFTttBu5eK" target="_blank"
+       style="padding: 12px 24px; background-color: rgba(255, 255, 255, 0.8); color: black; font-weight: bold; text-decoration: none;">
+      Watch teaser
+    </a>
+  </div>
+</section>
+
+  <section id="elem24">
+    <div id="elem25">
+      <h2 id="elem26">NEW COLLECTIONS</h2>
+      <a id="elem27">See more →</a>
+    </div>
+    <div id="elem28">
+      <img id="elem29">
+      <div id="elem30">
+        <img id="elem31">
+        <img id="elem32">
+        <img id="elem33">
+        <img id="elem34">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="elem35">
+  <div class="footer-content">
+    <div id="elem36">
+      <h3 id="elem37">CONTACTS</h3>
+      <p>Email: info@loverepublic.com</p>
+      <p>Phone: +7 (495) 123-45-67</p>
+      <p>Address: Moscow, Fashion Street 5</p>
+    </div>
+    <div id="elem38">
+      <h3 id="elem39">FOLLOW THE BRAND</h3>
+      <div id="elem40">
+        <a href="#"><img id="elem41" src="img/vk.png" alt="VK"></a>
+        <a href="#"><img id="elem42" src="img/yt.png" alt="YouTube"></a>
+        <a href="#"><img id="elem43" src="img/tg.png" alt="Telegram"></a>
+      </div>
+      <div id="elem44">&copy; 2025 LOVE REPUBLIC</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  elem2.classList.add("logo-container");
+  elem3.classList.add("nav-link", "logo-link");
+  elem3.href = "index.html";
+  elem3.textContent = "LOVE REPUBLIC";
+  ["new.html", "brand.html", "collections.html", "#contacts"].forEach((href, i) => {
+    const link = document.getElementById("elem" + (6 + i));
+    link.href = href;
+    link.classList.add("nav-link");
+  });
+
+  elem10.classList.add("full-width-banner", "section-spacing");
+  elem11.src = "img/LOVE_REPUBLIC5.jpg";
+  elem11.alt = "Full Banner";
+  elem12.classList.add("banner-overlay");
+  elem13.classList.add("inspiration-words");
+  elem17.classList.add("main-title");
+  elem18.classList.add("subtitle");
+
+  elem19.classList.add("video-promo");
+  elem20.classList.add("video-background");
+  elem21.src = "img/teaser.mp4";
+  elem21.type = "video/mp4";
+  elem22.classList.add("promo-content");
+  elem23.classList.add("shop-button");
+  elem23.href = "https://youtu.be/x7tg5zr6wao?si=wd2IbnhFTttBu5eK";
+  elem23.target = "_blank";
+  elem23.textContent = "Watch teaser";
+
+  elem24.classList.add("collections");
+  elem25.classList.add("collections-header");
+  elem26.textContent = "NEW COLLECTIONS";
+  elem27.href = "collections.html";
+  elem27.innerHTML = "See more <span>→</span>";
+  elem28.classList.add("gallery");
+  elem29.src = "img/1.jpg";
+  elem29.alt = "Look 1";
+  elem30.classList.add("small-gallery");
+  ["2", "3", "6", "5"].forEach((n, i) => {
+    document.getElementById("elem" + (31 + i)).src = `img/${n}.jpg`;
+    document.getElementById("elem" + (31 + i)).alt = `Look ${n}`;
+  });
+
+  elem35.classList.add("footer");
+  elem36.classList.add("footer-section");
+  elem38.classList.add("footer-section", "footer-right");
+  elem40.classList.add("social-icons");
+</script>
+
+</body>
+</html>

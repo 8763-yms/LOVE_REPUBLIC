@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Collections</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="collections.css" />
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+  <style>
+    header.fixed-header {
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      transition: top 0.3s ease;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: rgba(0, 0, 0, 0.9);
+      list-style: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      z-index: 999;
+    }
+
+    .dropdown-menu li {
+      margin: 5px 0;
+    }
+
+    .dropdown-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .ui-tooltip {
+      background: #222;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      font-size: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .collection-banner {
+  margin-bottom: 60px;
+}
+
+.collection-banner:not(:first-of-type) {
+  margin-top: 100px;
+}
+
+
+    .slider-row {
+      margin-bottom: 80px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .slider-card {
+      width: 300px;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .slider-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .slides img {
+      width: 100%;
+      display: block;
+      border-radius: 5px;
+    }
+
+    .banner-text {
+      padding: 20px;
+    }
+  </style>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+  <script>
+    $(function () {
+      $(document).tooltip();
+
+      $('a[href^="#"]').on('click', function (e) {
+        const target = $($(this).attr('href'));
+        if (target.length) {
+          e.preventDefault();
+          $('html, body').animate({ scrollTop: target.offset().top }, 800);
+        }
+      });
+
+      const hash = window.location.hash;
+      if (hash) {
+        const target = $(hash);
+        if (target.length) {
+          setTimeout(() => {
+            $('html, body').animate({ scrollTop: target.offset().top }, 800);
+          }, 100);
+        }
+      }
+
+      $(window).on("scroll", function () {
+        $(".fade-in").each(function () {
+          const top = $(this).offset().top;
+          const scroll = $(window).scrollTop();
+          if (top < scroll + $(window).height() - 100) {
+            $(this).addClass("visible");
+          }
+        });
+      });
+
+      let lastScrollTop = 0;
+      $(window).on("scroll", function () {
+        let st = $(this).scrollTop();
+        $("header").css("top", st > lastScrollTop ? "-100px" : "0");
+        lastScrollTop = st;
+      });
+
+      let dropdownTimer;
+      $(".dropdown").hover(
+        function () {
+          clearTimeout(dropdownTimer);
+          $(this).find(".dropdown-menu").stop(true, true).fadeIn(200);
+        },
+        function () {
+          const $menu = $(this).find(".dropdown-menu");
+          dropdownTimer = setTimeout(() => {
+            $menu.stop(true, true).fadeOut(200);
+          }, 200);
+        }
+      );
+    });
+  </script>
+</head>
+<body>
+
+  <header class="fixed-header">
+    <div class="logo">
+      <a href="index.html" class="nav-link logo-link">LOVE REPUBLIC</a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="new.html" class="nav-link">New</a></li>
+        <li><a href="brand.html" class="nav-link">About the brand</a></li>
+        <li class="dropdown">
+          <a href="collections.html" class="nav-link">Collections</a>
+          <ul class="dropdown-menu">
+            <li><a href="collections.html#ss2025">SPRING / SUMMER 2025</a></li>
+            <li><a href="collections.html#fw2024">FALL / WINTER 2024</a></li>
+            <li><a href="collections.html#limited">LIMITED EDITION</a></li>
+          </ul>
+        </li>
+        <li><a href="#contacts" class="nav-link">Contacts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="collection-banner fade-in" id="ss2025">
+    <img src="img/col1.jpg" alt="SS 2025 Collection"/>
+    <div class="banner-text">
+      <h1>SPRING / SUMMER 2025</h1>
+      <p>Bright textures. Fluid lines. Freedom of expression.</p>
+    </div>
+  </section>
+
+  <section class="slider-row fade-in">
+    <div class="slider-card">
+      <h3>Dresses</h3>
+      <div class="slider">
+        <button class="prev">&#10094;</button>
+        <div class="slides">
+          <img src="img/collections/dresses1.jpg" />
+          <img src="img/collections/dresses2.jpg" />
+          <img src="img/collections/dresses3.jpg" />
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+    <div class="slider-card">
+      <h3>Tops</h3>
+      <div class="slider">
+        <button class="prev">&#10094;</button>
+        <div class="slides">
+          <img src="img/collections/tops1.jpg" />
+          <img src="img/collections/tops2.jpg" />
+          <img src="img/collections/tops3.jpg" />
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="collection-banner fade-in" id="fw2024">
+    <img src="img/fw2024-banner.png" alt="FW 2024 Collection"/>
+    <div class="banner-text">
+      <h1>FALL / WINTER 2024</h1>
+      <p>Structure. Warmth. Urban confidence.</p>
+    </div>
+  </section>
+
+  <section class="slider-row fade-in">
+    <div class="slider-card">
+      <h3>Outerwear</h3>
+      <div class="slider">
+        <button class="prev">&#10094;</button>
+        <div class="slides">
+          <img src="img/collections/fw4.jpg" />
+          <img src="img/collections/fw5.jpg" />
+          <img src="img/collections/fw6.jpg" />
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="collection-banner fade-in" id="limited">
+    <img src="img/col2.jpg" alt="Limited Collection"/>
+    <div class="banner-text">
+      <h1>LIMITED EDITION</h1>
+      <p>One-of-a-kind pieces. Bold choices. Unrepeatable.</p>
+    </div>
+  </section>
+
+  <section class="slider-row fade-in">
+    <div class="slider-card">
+      <h3>First outfit</h3>
+      <div class="slider">
+        <button class="prev">&#10094;</button>
+        <div class="slides">
+          <img src="img/collections/limited1.jpg" />
+          <img src="img/collections/limited2.jpg" />
+          <img src="img/collections/limited3.jpg" />
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+    <div class="slider-card">
+      <h3>Second outfit</h3>
+      <div class="slider">
+        <button class="prev">&#10094;</button>
+        <div class="slides">
+          <img src="img/collections/limited4.jpg" />
+          <img src="img/collections/limited5.jpg" />
+          <img src="img/collections/limited6.jpg" />
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+    <div class="slider-card">
+      <h3>Third outfit</h3>
+      <div class="slider">
+        <button class="prev">&#10094;</button>
+        <div class="slides">
+          <img src="img/collections/limited7.jpg" />
+          <img src="img/collections/limited8.jpg" />
+          <img src="img/collections/limited9.jpg" />
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contacts">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>CONTACTS</h3>
+        <p>Email: info@loverepublic.com</p>
+        <p>Phone: +7 (495) 123-45-67</p>
+        <p>Address: Moscow, Fashion Street 5</p>
+      </div>
+      <div class="footer-section footer-right">
+        <h3>FOLLOW THE BRAND</h3>
+        <div class="social-icons">
+          <a href="https://vk.com/loverepublic_official" target="_blank" class="tooltip-trigger" title="Follow on VK"><img src="img/vk.png" alt="VK"></a>
+          <a href="https://www.youtube.com/loverepublic_official" target="_blank" class="tooltip-trigger" title="Watch us on YouTube"><img src="img/yt.png" alt="YouTube"></a>
+          <a href="https://t.me/loverepublicofficial" target="_blank" class="tooltip-trigger" title="Subscribe on Telegram"><img src="img/tg.png" alt="Telegram"></a>
+        </div>
+        <div class="footer-copyright">
+          &copy; 2025 LOVE REPUBLIC
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.slider').forEach(slider => {
+      const slides = slider.querySelector('.slides');
+      const images = slides.querySelectorAll('img');
+      let index = 0;
+
+      const updateSlider = () => {
+        slides.style.transform = `translateX(-${index * 100}%)`;
+      };
+
+      const next = () => {
+        index = (index + 1) % images.length;
+        updateSlider();
+      };
+
+      const prev = () => {
+        index = (index - 1 + images.length) % images.length;
+        updateSlider();
+      };
+
+      slider.querySelector('.next').addEventListener('click', next);
+      slider.querySelector('.prev').addEventListener('click', prev);
+
+      setInterval(next, 5000);
+    });
+  </script>
+
+</body>
+</html>

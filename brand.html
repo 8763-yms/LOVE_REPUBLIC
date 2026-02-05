@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About the Brand</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  
+  <style>
+    header.fixed-header {
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      transition: top 0.3s ease;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: rgba(0, 0, 0, 0.9);
+      list-style: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      z-index: 999;
+    }
+
+    .dropdown-menu li {
+      margin: 5px 0;
+    }
+
+    .dropdown-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .ui-tooltip {
+      background: #222;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      font-size: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+  <script>
+    $(function () {
+      $(".tooltip-trigger").tooltip();
+
+      $(window).on("scroll", function () {
+        $(".fade-in").each(function () {
+          const top = $(this).offset().top;
+          const scroll = $(window).scrollTop();
+          if (top < scroll + $(window).height() - 100) {
+            $(this).addClass("visible");
+          }
+        });
+      });
+
+      let lastScrollTop = 0;
+      $(window).on("scroll", function () {
+        let st = $(this).scrollTop();
+        if (st > lastScrollTop) {
+          $("header").css("top", "-100px");
+        } else {
+          $("header").css("top", "0");
+        }
+        lastScrollTop = st;
+      });
+
+      let dropdownTimer;
+      $(".dropdown").hover(
+        function () {
+          clearTimeout(dropdownTimer);
+          $(this).find(".dropdown-menu").stop(true, true).fadeIn(200);
+        },
+        function () {
+          const $menu = $(this).find(".dropdown-menu");
+          dropdownTimer = setTimeout(function () {
+            $menu.stop(true, true).fadeOut(200);
+          }, 200);
+        }
+      );
+    });
+  </script>
+  
+  <script>
+  $(function () {
+    $('a[href^="#"]').on('click', function (e) {
+      const target = $($(this).attr('href'));
+      if (target.length) {
+        e.preventDefault();
+        $('html, body').animate({
+          scrollTop: target.offset().top
+        }, 800);
+      }
+    });
+  });
+</script>
+
+</head>
+<body>
+
+  <header class="fixed-header">
+    <div class="logo">
+      <a href="index.html" class="nav-link logo-link">LOVE REPUBLIC</a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="new.html" class="nav-link">New</a></li>
+        <li><a href="brand.html" class="nav-link">About the brand</a></li>
+        <li class="dropdown">
+          <a href="collections.html" class="nav-link">Collections</a>
+          <ul class="dropdown-menu">
+            <li><a href="collections.html#ss2025">SPRING / SUMMER 2025</a></li>
+            <li><a href="collections.html#fw2024">FALL / WINTER 2024</a></li>
+            <li><a href="collections.html#limited">LIMITED EDITION</a></li>
+          </ul>
+        </li>
+        <li><a href="#contacts" class="nav-link">Contacts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="brand-main">
+    <section class="brand-hero fade-in">
+      <h1>ABOUT LOVE REPUBLIC</h1>
+      <p class="tagline">A brand for women who love to be admired</p>
+    </section>
+
+    <section class="brand-description fade-in">
+      <p>
+        LOVE REPUBLIC is a fashion brand for bold, confident and expressive women. Our collections are designed to highlight the elegance, charisma and sensuality of every woman. From timeless classics to modern statements, each piece is crafted with precision and passion.
+      </p>
+      <p>
+        Founded with the vision to create more than just clothing, LOVE REPUBLIC offers an entire lifestyle. We believe fashion is not just about trends — it’s about identity, confidence and inner power.
+      </p>
+      <p>
+        With a strong presence in major fashion capitals and a loyal audience around the globe, LOVE REPUBLIC is more than a brand — it’s a celebration of femininity in its most powerful form.
+      </p>
+    </section>
+
+    <section class="brand-store-image fade-in">
+      <div class="image-wrapper">
+        <img src="img/shop.jpg" alt="LOVE REPUBLIC Store">
+        <div class="image-overlay">
+          <span class="overlay-text">THE REAL TOUCH OF STYLE</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<section class="map-section fade-in">
+  <h2>Our Stores</h2>
+  <p class="map-description">Find a LOVE REPUBLIC boutique near you</p>
+  <div class="map-container">
+    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A3c0bb60e98cb66fc301b9ea4cb3c1e1be5037ec76df50c03833dfef81d80e6e2&amp;source=constructor"
+      width="100%" height="400" frameborder="0" allowfullscreen></iframe>
+  </div>
+</section>
+
+  <footer class="footer" id="contacts">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>CONTACTS</h3>
+        <p>Email: info@loverepublic.com</p>
+        <p>Phone: +7 (495) 123-45-67</p>
+        <p>Address: Moscow, Fashion Street 5</p>
+      </div>
+      <div class="footer-section footer-right">
+        <h3>FOLLOW THE BRAND</h3>
+        <div class="social-icons">
+          <a href="https://vk.com/loverepublic_official" target="_blank" class="tooltip-trigger" title="Follow on VK"><img src="img/vk.png" alt="VK"/></a>
+          <a href="https://www.youtube.com/loverepublic_official" target="_blank" class="tooltip-trigger" title="Watch on YouTube"><img src="img/yt.png" alt="YouTube"/></a>
+          <a href="https://t.me/loverepublicofficial" target="_blank" class="tooltip-trigger" title="Join Telegram"><img src="img/tg.png" alt="Telegram"/></a>
+        </div>
+        <div class="footer-copyright">
+          &copy; 2025 LOVE REPUBLIC
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

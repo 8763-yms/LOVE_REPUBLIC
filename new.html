@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="new.css">
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <style>
+    header.fixed-header {
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      transition: top 0.3s ease;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: rgba(0, 0, 0, 0.9);
+      list-style: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      z-index: 999;
+    }
+
+    .dropdown-menu li {
+      margin: 5px 0;
+    }
+
+    .dropdown-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .ui-tooltip {
+      background: #222;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      font-size: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script>
+  $(function () {
+    $('a[href^="#"]').on('click', function (e) {
+      const target = $($(this).attr('href'));
+      if (target.length) {
+        e.preventDefault();
+        $('html, body').animate({
+          scrollTop: target.offset().top
+        }, 800); 
+      }
+    });
+  });
+</script>
+
+  <script>
+  $(function () {
+    $('.tooltip-trigger').tooltip();
+
+    function revealOnScroll() {
+      $('.gallery-item').each(function () {
+        const top = $(this).offset().top;
+        const scroll = $(window).scrollTop();
+        const windowHeight = $(window).height();
+        if (scroll + windowHeight > top + 100) {
+          $(this).addClass('visible');
+        }
+      });
+    }
+
+    $(window).on('scroll', revealOnScroll);
+    revealOnScroll();
+
+    let lastScrollTop = 0;
+    $(window).on("scroll", function () {
+      let st = $(this).scrollTop();
+      if (st > lastScrollTop) {
+        $("header").css("top", "-100px");
+      } else {
+        $("header").css("top", "0");
+      }
+      lastScrollTop = st;
+    });
+
+    let dropdownTimer;
+    $(".dropdown").hover(
+      function () {
+        clearTimeout(dropdownTimer);
+        $(this).find(".dropdown-menu").stop(true, true).fadeIn(200);
+      },
+      function () {
+        const $menu = $(this).find(".dropdown-menu");
+        dropdownTimer = setTimeout(function () {
+          $menu.stop(true, true).fadeOut(200);
+        }, 200);
+      }
+    );
+  });
+</script>
+</head>
+<body>
+
+   <header class="fixed-header">
+    <div class="logo">
+      <a href="index.html" class="nav-link logo-link">LOVE REPUBLIC</a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="new.html" class="nav-link">New</a></li>
+        <li><a href="brand.html" class="nav-link">About the brand</a></li>
+        <li class="dropdown">
+          <a href="collections.html" class="nav-link">Collections</a>
+          <ul class="dropdown-menu">
+            <li><a href="collections.html#ss2025">SPRING / SUMMER 2025</a></li>
+            <li><a href="collections.html#fw2024">FALL / WINTER 2024</a></li>
+            <li><a href="collections.html#limited">LIMITED EDITION</a></li>
+          </ul>
+        </li>
+        <li><a href="#contacts" class="nav-link">Contacts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="video-section">
+    <video class="background-video" autoplay muted loop>
+      <source src="img/1.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay">
+      <h2 class="label-new">NEW</h2>
+      <p class="video-description">Discover our premium summer collection — linen sets, minimal cuts and timeless elegance.</p>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="gallery-row">
+      <div class="gallery-item has-video">
+        <img src="img/11.jpg" alt="Новинка 1">
+        <video src="img/11.mp4" autoplay muted loop></video>
+      </div>
+      <div class="gallery-item has-video">
+        <img src="img/12.jpg" alt="Новинка 2">
+        <video src="img/12.mp4" autoplay muted loop></video>
+      </div>
+      <div class="gallery-item">
+        <img src="img/13.jpg" alt="Новинка 3">
+        <img class="alt-image" src="img/133.jpg" alt="Новинка 3 альтернатива">
+      </div>
+    </div>
+  </section>
+
+  <section class="video-section">
+    <video class="background-video" autoplay muted loop>
+      <source src="img/2.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay">
+      <h2 class="label-new">NEW</h2>
+      <p class="video-description">Unveil the bold new arrivals — statement pieces in classic black and daring silhouettes.</p>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="gallery-row">
+      <div class="gallery-item has-video">
+        <img src="img/21.jpg" alt="Новинка 4">
+        <video src="img/21.mp4" autoplay muted loop></video>
+      </div>
+      <div class="gallery-item">
+        <img src="img/22.jpg" alt="Новинка 5">
+        <img class="alt-image" src="img/222.jpg" alt="Новинка 5 альтернатива">
+      </div>
+      <div class="gallery-item has-video">
+        <img src="img/23.jpg" alt="Новинка 6">
+        <video src="img/23.mp4" autoplay muted loop></video>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contacts">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>CONTACTS</h3>
+        <p>Email: info@loverepublic.com</p>
+        <p>Phone: +7 (495) 123-45-67</p>
+        <p>Address: Moscow, Fashion Street 5</p>
+      </div>
+      <div class="footer-section footer-right">
+        <h3>FOLLOW THE BRAND</h3>
+        <div class="social-icons">
+          <a href="https://vk.com/loverepublic_official" target="_blank" class="tooltip-trigger" title="Visit VK"><img src="img/vk.png" alt="VK"/></a>
+          <a href="https://www.youtube.com/loverepublic_official" target="_blank" class="tooltip-trigger" title="Watch on YouTube"><img src="img/yt.png" alt="YouTube"/></a>
+          <a href="https://t.me/loverepublicofficial" target="_blank" class="tooltip-trigger" title="Join Telegram"><img src="img/tg.png" alt="Telegram"/></a>
+        </div>
+        <div class="footer-copyright">
+          &copy; 2025 LOVE REPUBLIC
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

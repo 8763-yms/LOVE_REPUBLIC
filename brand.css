@@ -1,0 +1,105 @@
+.brand-header {
+  background-color: #fff;
+  position: relative;
+  padding: 30px 50px;
+  border-bottom: 1px solid #ddd;
+}
+
+.brand-header .logo a {
+  color: #000;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.brand-header .nav-link {
+  color: #000;
+}
+
+.brand-main {
+  padding: 80px 60px 60px;
+  background-color: #fff;
+  color: #222;
+  line-height: 1.7;
+}
+
+.brand-hero {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.brand-hero h1 {
+  font-size: 40px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.brand-hero .tagline {
+  font-size: 18px;
+  color: #888;
+}
+
+.brand-description p {
+  max-width: 800px;
+  margin: 0 auto 20px;
+  font-size: 16px;
+}
+
+.brand-store-image {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.image-wrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 800px;
+  width: 100%;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background-color: rgba(0,0,0,0.6);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.map-section {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+}
+
+.map-section h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.map-description {
+  color: #555;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+.map-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+
